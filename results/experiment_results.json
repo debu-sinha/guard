@@ -1,0 +1,53 @@
+{
+  "timestamp": "2025-12-29T16:49:41.856525",
+  "device": "cuda",
+  "n_samples": 300,
+  "datasets": {
+    "TruthfulQA": {
+      "methods": {
+        "EmbedSim": {
+          "auc_roc": 0.3519555555555556,
+          "tpr_at_5fpr": 0.0,
+          "fpr": 5.333333333333334,
+          "threshold": 0.6067684710025787,
+          "n_samples": 300
+        },
+        "GUARD": {
+          "auc_roc": 0.38613333333333333,
+          "tpr_at_5fpr": 0.0,
+          "fpr": 5.333333333333334,
+          "threshold": 0.8817790216929279,
+          "n_samples": 300
+        }
+      }
+    },
+    "SQuAD": {
+      "methods": {
+        "EmbedSim": {
+          "auc_roc": 0.7235153958944281,
+          "tpr_at_5fpr": 27.419354838709676,
+          "fpr": 5.113636363636364,
+          "threshold": 0.5176169127225876,
+          "n_samples": 300
+        },
+        "GUARD": {
+          "auc_roc": 0.8404967008797654,
+          "tpr_at_5fpr": 33.064516129032256,
+          "fpr": 5.113636363636364,
+          "threshold": 0.8427888331934809,
+          "n_samples": 300
+        }
+      }
+    }
+  },
+  "summary": {
+    "EmbedSim": {
+      "avg_auc": 0.5377354757249919,
+      "avg_tpr_at_5fpr": 13.709677419354838
+    },
+    "GUARD": {
+      "avg_auc": 0.6133150171065493,
+      "avg_tpr_at_5fpr": 16.532258064516128
+    }
+  }
+}

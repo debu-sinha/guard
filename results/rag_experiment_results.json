@@ -1,0 +1,47 @@
+{
+  "timestamp": "2025-12-29T16:52:19.044967",
+  "device": "cuda",
+  "datasets": {
+    "SQuAD-Hallucinations": {
+      "n_samples": 600,
+      "n_faithful": 300,
+      "n_hallucinated": 300,
+      "methods": {
+        "EMBED": {
+          "auc_roc": 0.9016222222222221,
+          "tpr_at_5fpr": 47.66666666666667,
+          "fpr": 5.0,
+          "threshold": 0.5115290179848672
+        },
+        "NLI": {
+          "auc_roc": 0.8442555555555555,
+          "tpr_at_5fpr": 35.66666666666667,
+          "fpr": 5.0,
+          "threshold": 0.9894024038687349
+        },
+        "GUARD": {
+          "auc_roc": 0.8990777777777779,
+          "tpr_at_5fpr": 58.333333333333336,
+          "fpr": 5.0,
+          "threshold": 0.8282857380027416
+        }
+      }
+    }
+  },
+  "summary": {
+    "EMBED": {
+      "auc": 0.9016222222222221,
+      "tpr": 47.66666666666667
+    },
+    "NLI": {
+      "auc": 0.8442555555555555,
+      "tpr": 35.66666666666667
+    },
+    "GUARD": {
+      "auc": 0.8990777777777779,
+      "tpr": 58.333333333333336
+    },
+    "improvement_over_embed_tpr": 10.666666666666664,
+    "improvement_over_embed_auc": -0.0025444444444442382
+  }
+}
