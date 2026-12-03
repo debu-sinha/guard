@@ -1,94 +1,54 @@
-# GUARD: Multi-Signal Hallucination Detection for RAG
+# GUARD
 
-**Paper:** GUARD: Multi-Signal Hallucination Detection for Retrieval-Augmented Generation
-**Target:** ACL 2026 Main Conference
-**Status:** In Development
+GUARD checks whether a generated answer is supported by the supplied context. The [detector](code/guard.py) combines embedding similarity and natural language inference with an optional uncertainty score.
 
-## Overview
+## Recorded results
 
-GUARD (Grounded Uncertainty-Aware Response Detection) is a multi-signal framework for detecting hallucinations in Retrieval-Augmented Generation (RAG) systems.
+The [SQuAD-Hallucinations experiment](results/rag_experiment_results.json) used 300 faithful answers and 300 constructed hallucinations. Its [runner](code/run_rag_experiments.py) combines two scores, weighting the embedding score at 30% and the inference score at 70%.
 
-Key insight: Embedding similarity alone fails (AUC ≈ 0.5) because it captures semantic topic but not factual entailment. GUARD combines:
+| Method | Hallucinations detected at 5% false positives | AUROC |
+| --- | ---: | ---: |
+| Embedding similarity | 47.7% | 0.902 |
+| Natural language inference | 35.7% | 0.844 |
+| GUARD (combined) | 58.3% | 0.899 |
 
-1. **Semantic Similarity** - Embedding-based topical relevance
-2. **Entailment Score** - NLI-based factual grounding check
-3. **Token Uncertainty** - Model confidence signals
+The separate [TruthfulQA and SQuAD run](results/experiment_results.json) reports results by dataset. The [manuscript](paper/main.pdf) describes the approach.
 
-With conformal calibration, GUARD achieves 78.4% TPR at 5% FPR — a 47-point improvement over embedding-only baselines.
+## Try the detector
 
-## Installation
+From the repository root:
 
 ```bash
-pip install -r requirements.txt
+cd code
+python -m pip install -r requirements.txt
 ```
 
-## Quick Start
+In a Python session started in that directory:
 
 ```python
 from guard import GUARD
 
-detector = GUARD()
+detector = GUARD(device="cpu")
 result = detector.detect(
     context="Paris is the capital of France.",
-    response="Berlin is the capital of France."
+    response="Berlin is the capital of France.",
 )
-
-print(result.is_hallucination)  # True
-print(result.score)             # 0.72
-print(result.confidence)        # 0.85
+print(result.is_hallucination, result.score)
 ```
 
-## Running Experiments
+To run the SQuAD experiment from the same directory:
 
 ```bash
-cd code
-python run_experiments.py --output-dir ../results
+python run_rag_experiments.py --n-samples 600 --output-dir ../results
 ```
-
-This will:
-- Load TruthfulQA, HaluEval, and create HalluRAG benchmark
-- Evaluate baselines (EmbedSim, TRUE) and GUARD
-- Generate figures for the paper
-- Save results to `results/experiment_results.json`
-
-## Project Structure
-
-```
-guard/
-├── paper/
-│   ├── main.tex          # ACL-format paper
-│   └── references.bib    # Bibliography
-├── code/
-│   ├── guard.py          # Core GUARD implementation
-│   ├── run_experiments.py # Experiment runner
-│   └── requirements.txt  # Dependencies
-├── results/
-│   ├── experiment_results.json
-│   └── figures/          # Publication figures
-└── README.md
-```
-
-## Key Results
-
-| Method | TPR@5%FPR | AUC-ROC |
-|--------|-----------|---------|
-| EmbedSim | 31.2% | 0.512 |
-| TRUE (NLI) | 58.3% | 0.714 |
-| **GUARD** | **78.4%** | **0.847** |
 
 ## Citation
 
 ```bibtex
-@inproceedings{sinha2026guard,
-  title={GUARD: Multi-Signal Hallucination Detection for Retrieval-Augmented Generation},
-  author={Sinha, Debu},
-  booktitle={Proceedings of ACL},
-  year={2026}
+@misc{sinha2025guard,
+  author = {Debu Sinha},
+  title = {{GUARD}: Multi-Signal Hallucination Detection for Retrieval-Augmented Generation},
+  year = {2025},
+  url = {https://github.com/debu-sinha/guard}
 }
 ```
-
-## Related Papers
-
-- **Semantic Illusion** (arXiv:2512.15068): Shows embedding-based detection fails
-- **ATCB**: Agent tool-use calibration benchmark
-- **DriftBench**: RAG reliability under knowledge drift
